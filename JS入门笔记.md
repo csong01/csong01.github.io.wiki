@@ -1216,6 +1216,8 @@
 >
 >   obj表示DOM对象，attr表示CSS属性名。
 >
+>   获取CSS属性值一定要用getComputedStyle()，而不是obj.style.attr或obj.style.cssText，原因在于后者只可以获取元素style属性中设置的CSS属性，对于内部样式或者外部样式。
+>
 >   ```
 >   getComputedStyle(obj).attr
 >   //等价
@@ -1244,3 +1246,548 @@
 >     obj.style.cssText = "值";
 >     ```
 >
+> #### 2.2.3 DOM遍历
+>
+> - 查找父元素
+>
+>   ```
+>   obj.parentNode
+>   ```
+>
+> - 查找子元素
+>
+>   - childNodes、firstChild、lastChild
+>
+>     childNodes获取的是所有的子节点，包括元素节点以及文本节点。
+>
+>     比较麻烦，一般不使用。
+>
+>   - **children、firstElementChild、lastElementChild**
+>
+> - 查找兄弟元素
+>
+>   - previousSibling、nextSibling
+>
+>     previousSibling查找前一个兄弟节点，nextSibling查找后一个兄弟节点。
+>
+>     比较麻烦同不建议使用。
+>
+>   - **previousElementSibling、nextElementSibling**
+>
+> #### 2.2.4 innerHTML和innerText
+>
+> - innerHTML
+>
+>   innerHTML获取的是元素内部所有的内容
+>
+> - innerText
+>
+>   innerText获取的仅仅是文本内容。
+>
+> - 后面的字符串可以换行写，在字符串每一行后面加上个反斜杠（\）
+>
+>   ```
+>   oDiv.innerHTML = '<span>绿叶学习网</span>\
+>                  <span style="color:hotpink;">JavaScript</span>\
+>                  <span style="color:deepskyblue;">入门教程</span>';
+>   ```
+
+### 2.3 事件
+
+> #### 2.3.1 事件调用方式
+>
+> >  在实际开发中，更倾向于在script标签中调用事件。
+>
+> - 在script标签中调用
+>
+>    ![img](http://api.lvyestudy.com/upload/articles/52ec6ee41cdd857f7210ba3g.png)
+>
+>   ```
+>   obj.事件名 = function()
+>   {
+>       ……
+>   };
+>   ```
+>
+> - 在元素中调用
+>
+>   ```
+>   <head>
+>   <meta charset="utf-8" />
+>   <title></title>
+>   <script>
+>       function alertMes()
+>       {
+>           alert("绿叶学习网");
+>       }
+>   </script>
+>   </head>
+>   <body>
+>   <input type="button" onclick="alertMes()" value="弹出" />
+>   </body>
+>   
+>   //或者
+>   <head>
+>       <meta charset="utf-8" />
+>       <title></title>
+>   </head>
+>   <body>
+>       <input type="button" onclick="alert('绿叶学习网')" value="弹出" />
+>   </body>
+>   ```
+>
+> #### 2.3.2 鼠标事件
+>
+> > onmouseover和onmouseout分别用于控制鼠标“移入”和“移出”这两种状态。例如在下拉菜单导航中，鼠标移入会显示二级导航，鼠标移出则会收起二级导航。
+>
+> | 事件        | 说明         |
+> | :---------- | :----------- |
+> | onclick     | 鼠标单击事件 |
+> | onmouseover | 鼠标移入事件 |
+> | onmouseout  | 鼠标移出事件 |
+> | onmousedown | 鼠标按下事件 |
+> | onmouseup   | 鼠标松开事件 |
+> | onmousemove | 鼠标移动事件 |
+>
+> #### 2.3.3 键盘事件
+>
+> > onkeydown表示键盘按下一瞬间所触发的事件，而onkeyup表示键盘松开一瞬间所触发的事件。对于键盘来说，都是先有“按下”，才有“松开”，也就是onkeydown发生在onkeyup之前。
+>
+> - 键盘按下：onkeydown
+> - 键盘松开：onkeyup
+>
+> #### 2.3.3 表单事件
+>
+> - onfocus和onblur
+>
+>   onfocus表示获取焦点时触发的事件，而onblur表示失去焦点时触发的事件
+>
+>   具有“获取焦点”和“失去焦点”特点的元素只有2种。
+>
+>   - 表单元素（单选框、复选框、单行文本框、多行文本框、下拉列表）
+>   - 超链接
+>
+>   focus()是一个方法，仅仅用于让元素获取焦点。而onfocus是一个属性，它用于事件操作
+>
+> - onselect
+>
+>   当我们选中“单行文本框”或“多行文本框”中的内容时，就会触发onselect事件。
+>
+>   select()跟onselect是不一样的。
+>
+> - onchange
+>
+>   onchange事件常用于“具有多个选项的表单元素”。
+>
+>   - 单选框选择某一项时触发。
+>   - 复选框选择某一项时触发。
+>   - 下拉列表选择某一项时触发。
+>
+> #### 2.3.4 编辑事件
+>
+> - oncopy
+>
+>   使用oncopy事件来防止页面内容被复制。
+>
+>   ```
+>   document.body.oncopy = function () 
+>   {
+>       return false;
+>   }
+>   ```
+>
+> - onselectstart
+>
+>   使用onselectstart事件来防止页面内容被选取。
+>
+>   ```
+>   document.body.onselectstart=function()
+>   {
+>       return false;
+>   }
+>   ```
+>
+> - oncontextmenu
+>
+>   使用oncontextmenu事件来禁止鼠标右键。
+>
+>   ```
+>   document.oncontextmenu = function () 
+>   {
+>       return false;
+>   }
+>   ```
+>
+> #### 2.3.5页面事件
+>
+> - onload
+>
+>   一般来说，只有在想要“获取页面中某一个元素”的时候才会用到
+>
+>   浏览器从上到下解析到window.onload时，就会先不解析window.onload里面的代码，而是继续往下解析，直到把整个HTML文档解析完了之后才会回去执行window.onload里面的代码。
+>
+>   ```
+>   window.onload = function(){
+>       ……
+>   }
+>   ```
+>
+> - onbeforeunload
+>
+>   离开页面之前触发的一个事件。
+>
+>   ```
+>   window.onbeforeunload = function(){
+>       ……
+>   }
+>   ```
+
+### 2.4 事件进阶
+
+> #### 2.4.1 添加事件
+>
+> - 事件处理器
+>
+>   事件处理器是没办法为一个元素添加多个相同事件的。
+>
+>   ```
+>   oBtn.onclick = function(){……};
+>   ```
+>
+>   解除事件：
+>
+>   ```
+>   obj.事件名 = null;
+>   
+>   //例子
+>   <head>
+>       <meta charset="utf-8" />
+>       <title></title>
+>       <script>
+>           window.onload = function () 
+>           {
+>               var oP = document.getElementById("content");
+>               var oBtn = document.getElementById("btn");
+>               //为P元素添加事件
+>               oP.onclick = changeColor;
+>               //点击按钮后，为p元素解除事件
+>               oBtn.addEventListener("click", function () {
+>                   oP.onclick = null;
+>               }, false);
+>               function changeColor() 
+>               {
+>                   this.style.color = "hotpink";
+>               }
+>           }
+>       </script>
+>   </head>
+>   ```
+>
+> - 事件监听器
+>
+>   绑定事件：
+>
+>   ```
+>   //fn是一个函数名
+>   oBtn.addEventListener("click", alertMes, false);
+>   function alertMes() 
+>   {
+>       alert("JavaScript");
+>   }
+>   //fn是一个匿名函数
+>   oBtn.addEventListener("click", function () {
+>       alert("JavaScript");
+>   }, false);
+>   ```
+>
+>   使用多次window.onload，但是会发现JavaScript只执行最后一次window.onload。可以使用addEventListener()来实现。
+>
+>   ```
+>   window.addEventListener("load",function(){……},false);
+>   ```
+>
+>   解除事件：
+>
+>   ```
+>   obj.removeEventListener(type , fn , false);
+>   //于removeEventListener()方法来说，fn必须是一个函数名，而不能是一个函数。
+>   ```
+>
+> #### 2.4.2 event对象
+>
+> | 属性     | 说明            |
+> | :------- | :-------------- |
+> | type     | 事件类型        |
+> | keyCode  | 键码值          |
+> | shiftKey | 是否按下shift键 |
+> | ctrlKey  | 是否按下Ctrl键  |
+> | altKey   | 是否按下Alt键   |
+>
+> | 按键    | 键码 |
+> | :------ | :--- |
+> | W（上） | 87   |
+> | S（下） | 83   |
+> | A（左） | 65   |
+> | D（右） | 68   |
+> | ↑       | 38   |
+> | ↓       | 40   |
+> | ←       | 37   |
+> | →       | 39   |
+>
+> > e.keyCode返回的是一个数字，而e.shiftKey、e.ctrlKey、e.altKey返回的都是布尔值（true或false）
+>
+> #### 2.4.3 this
+>
+> > **哪个DOM对象（元素节点）调用了this所在的函数，那么this指向的就是哪个DOM对象**。
+> >
+> > 在事件函数中，想要使用当前元素节点，我们尽量使用this来代替oBtn、oLi[i]等等这种DOM对象的写法。
+
+### 2.5 windows对象
+
+> > **一个窗口就是一个window对象，这个窗口里面的HTML文档就是一个document对象，document对象是window对象的子对象**。
+>
+>  ![img](http://api.lvyestudy.com/upload/articles/a45e68ea7a8fa887g371e84b.png)
+>
+> | 子对象    | 说明                               |
+> | :-------- | :--------------------------------- |
+> | document  | 文档对象，用于操作页面元素         |
+> | location  | 地址对象，用于操作URL地址          |
+> | navigator | 浏览器对象，用于获取浏览器版本信息 |
+> | history   | 历史对象，用于操作浏览历史         |
+> | screen    | 屏幕对象，用于操作屏幕宽度高度     |
+>
+> | 方法            | 说明               |
+> | :-------------- | :----------------- |
+> | alert()         | 提示对话框         |
+> | confirm()       | 判断对话框         |
+> | prompt()        | 输入对话框         |
+> | open()          | 打开窗口           |
+> | close()         | 关闭窗口           |
+> | setTimeout()    | 开启“一次性”定时器 |
+> | clearTimeout()  | 关闭“一次性”定时器 |
+> | setInterval()   | 开启“重复性”定时器 |
+> | clearInterval() | 关闭“重复性”定时器 |
+>
+> #### 2.5.1 窗口操作
+>
+> - 打开窗口
+>
+>   ```
+>   window.open(url, target)
+>   ```
+>
+>   - url指的是新窗口的地址，如果url为空，则表示打开一个空白窗口。空白窗口很有用，我们可以使用document.write()往空白窗口输出文本，甚至输出一个HTML页面。
+>
+>   - target表示打开方式，它的取值跟a标签中target属性的取值是一样的，常用取值有两个：_blank和_self。当target为“_blank（默认值）”，表示在新窗口打开；当target为“_self”时，表示在当前窗口打开。
+>
+>   - 如果你打开的是另外一个域名下面的页面，是不允许操作新窗口的内容的
+>
+>   ```
+>   //举例：往空白窗口输出一个页面
+>   <head>
+>       <meta charset="utf-8" />
+>       <title></title>
+>       <script>
+>           window.onload = function () 
+>           {
+>               var oBtn = document.getElementById("btn");
+>               var opener = null;
+>               oBtn.onclick = function () 
+>               {
+>                   opener = window.open();
+>                   var strHtml = '<!DOCTYPE html>\
+>                               <html>\
+>                               <head>\
+>                                   <title></title>\
+>                               </head>\
+>                               <body>\
+>                                   <strong>小心偷影子的人，他会带走你的心。</strong>\
+>                               </body>\
+>                               </html>';        
+>                   opener.document.write(strHtml);
+>               };
+>           }
+>       </script>
+>   </head>
+>   <body>
+>       <input id="btn" type="button" value="打开" />
+>   </body>
+>   ```
+>
+> - 关闭窗口
+>
+>   ```
+>   window.close()
+>   ```
+>
+>   window.close()方法是没有参数的。
+>
+> #### 2.5.2 对话框
+>
+> -  alert()
+>
+>   在alert()中实现文本换行，用的是\n。
+>
+>   ```
+>   alert("提示文字")
+>   ```
+>
+> - confirm()
+>
+>   onfirm()对话框不仅提示文字，还提供确认。
+>
+>   ```
+>   confirm("提示文字")
+>   ```
+>
+> - prompt()
+>
+>   prompt()对话框不仅提示文字，还返回一个字符串。
+>
+>   ```
+>   prompt("提示文字")
+>   ```
+>
+> | 方法      | 说明                                      |
+> | :-------- | :---------------------------------------- |
+> | alert()   | 仅提示文字，没有返回值                    |
+> | confirm() | 具有提示文字，返回“布尔值”（true或false） |
+> | prompt()  | 具有提示文字，返回“字符串”                |
+>
+> #### 2.5.3 定时器
+>
+> - setTimeout()和clearTimeout()
+>
+>   使用setTimeout()方法来“一次性”地调用函数，并且可以使用clearTimeout()来取消执行setTimeout()。
+>
+>   ```
+>   setTimeout(code, time);
+>   //两种写法
+>   setTimeout(alertMes, 2000)
+>   setTimeout("alertMes()", 2000)
+>   ```
+>
+>   参数code可以是一段代码，可以是一个函数，也可以是一个函数名。
+>
+>   参数time是时间，单位为毫秒，表示要过多长时间才执行code中的代码。
+>
+> - setInterval()和clearInterval()
+>
+>   使用setInterval()方法来“重复性”地调用函数，并且可以使用clearInterval()来取消执行setInterval()。
+>
+>   ```
+>   setInterval(code, time);
+>   //写法
+>   //方式1
+>   setInterval(function(){…}, 2000)
+>   //方式2
+>   setInterval(alertMes, 2000)
+>   //方式3
+>   setInterval("alertMes()", 2000)
+>   ```
+>
+>   PS.每次点击【开始】按钮的一开始就要清除一次定时器
+>
+> #### 2.5.4 location对象
+>
+> | 属性   | 说明                       |
+> | :----- | :------------------------- |
+> | href   | 当前页面地址               |
+> | search | 当前页面地址“？”后面的内容 |
+> | hash   | 当前页面地址“#”后面的内容  |
+>
+> - window.location.href
+>
+>   获取或设置当前页面的地址。
+>
+> - window.location.search
+>
+>   获取和设置当前页面地址“?”后面的内容。
+>
+> - window.location.hash
+>
+>   获取和设置当前页面地址井号（#）后面的内容。
+>
+> #### 2.5.5 navigator对象
+>
+> ```
+> window.navigator.userAgent
+> ```
+>
+> IE含有“MSIE”；Chrome含有“Chrome”；而Firefox含有“Firefox”。
+>
+> ```
+> <head>
+>     <meta charset="utf-8" />
+>     <title></title>
+>     <script>
+>         if (window.navigator.userAgent.indexOf("MSIE") != -1) {
+>             alert("这是IE");
+>         }else if (window.navigator.userAgent.indexOf("Chrome") != -1) {
+>             alert("这是Chrome");
+>         }else if (window.navigator.userAgent.indexOf("Firefox") != -1) {
+>             alert("这是Firefox");
+>         }
+>     </script>
+> </head>
+> ```
+>
+> indexOf()用于找出“某个字符串”在字符串中首次出现的位置，如果找不到就返回-1
+
+### 2.6 document对象
+
+> #### 2.6.1 document对象属性
+>
+> | 属性              | 说明                          |
+> | :---------------- | :---------------------------- |
+> | document.title    | 获取文档的title               |
+> | document.body     | 获取文档的body                |
+> | document.forms    | 获取所有form元素              |
+> | document.images   | 获取所有img元素               |
+> | document.links    | 获取所有a元素                 |
+> | document.cookie   | 文档的cookie                  |
+> | document.URL      | 当前文档的URL                 |
+> | document.referrer | 返回使浏览者到达当前文档的URL |
+>
+> - document.URL
+>
+>   获取当前页面的地址。
+>
+>   document.URL只能获取不能设置；window.location.href既可以获取也可以设置。
+>
+> - document.referrer
+>
+>   获取用户在访问当前页面之前所在页面的地址
+>
+> #### 2.6.2 document对象方法
+>
+> | 方法                              | 说明                            |
+> | :-------------------------------- | :------------------------------ |
+> | document.getElementById()         | 通过id获取元素                  |
+> | document.getElementsByTagName()   | 通过标签名获取元素              |
+> | document.getElementsByClassName() | 通过class获取元素               |
+> | document.getElementsByName()      | 通过name获取元素                |
+> | document.querySelector()          | 通过选择器获取元素，只获取第1个 |
+> | document.querySelectorAll()       | 通过选择器获取元素，获取所有    |
+> | document.createElement()          | 创建元素节点                    |
+> | document.createTextNode()         | 创建文本节点                    |
+> | document.write()                  | 输出内容                        |
+> | document.writeln()                | 输出内容并换行                  |
+>
+> - document.write()
+>
+>   ```
+>   <head>
+>       <meta charset="utf-8" />
+>       <title></title>
+>       <script>
+>           document.write('<div style="color:hotpink;">绿叶学习网</div>');
+>       </script>
+>   </head>
+>   ```
+>
+>   document.write()不仅可以输出文本，还可以输出标签。此外，document.write()都是往body标签内输出内容的。
+>
+> - writeln()
+>
+>   writeln()方法会在输出内容后面多加上一个换行符\n。
